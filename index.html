@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星澜纪 · 任海洋 2026 跨年演唱会「蓝海之夜」</title>
+<meta name="description" content="星澜纪 · 任海洋 2026 跨年演唱会「蓝海之夜」，2026.12.31 北京·国家体育场（鸟巢）。星光澜海，为你应援。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071133'/%3E%3Cpath d='M8 40c8-12 16-12 24-4s16 8 24-4' fill='none' stroke='%23bfe3ff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="星澜纪 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 30c6-9 12-9 18-3s12 6 18-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M10 38c5-6 10-6 14-2s9 4 14-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+        <path d="M31 8l2.2 5.6L39 16l-5.8 2.4L31 24l-2.2-5.6L23 16l5.8-2.4z" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">星澜纪</span>
+      <span class="brand-en">XINGLANJI</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#concert">演唱会</a>
+      <a href="#set">纪念套装</a>
+      <a href="#film">宣传片</a>
+      <a href="#collab">联名</a>
+      <a href="#merch">周边</a>
+      <a href="#cheer">应援场</a>
+      <a href="#seat">座位</a>
+    </nav>
+
+    <div class="nav-right">
+      <button class="cart-btn" id="cartBtn" aria-label="应援车">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.2 11H7.2L6 8zm3-2a3 3 0 016 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a class="btn btn-ghost btn-sm nav-cta" href="#concert">立即应援</a>
+      <button class="menu-btn" id="menuBtn" aria-label="菜单" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="hero-aurora" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow reveal">XINGLANJI PRESENTS <span>·</span> 2026 NEW YEAR LIVE</p>
+
+      <h1 class="hero-title reveal">
+        <span class="hero-name" data-text="任海洋">任海洋</span>
+        <span class="hero-sub">2026 跨年演唱会</span>
+      </h1>
+
+      <p class="hero-theme reveal">
+        <span class="theme-cn">蓝海之夜</span>
+        <span class="theme-en">BLUE OCEAN · LIVE CONCERT</span>
+      </p>
+
+      <div class="hero-meta reveal">
+        <div class="meta-item"><span class="k">DATE</span><span class="v">2026.12.31</span></div>
+        <div class="meta-item"><span class="k">TIME</span><span class="v">19:30</span></div>
+        <div class="meta-item wide"><span class="k">VENUE</span><span class="v">北京 · 国家体育场（鸟巢）</span></div>
+      </div>
+
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#concert">查看门票 <span class="arrow">→</span></a>
+        <button class="btn btn-ghost cheer-btn" id="cheerHeroBtn">
+          <span class="heart">♥</span> 为海洋应援 <span class="cheer-count" id="cheerCount">0</span>
+        </button>
+      </div>
+
+      <div class="countdown reveal" id="countdown" aria-label="距离开演倒计时">
+        <div class="cd-label">距「蓝海之夜」开演</div>
+        <div class="cd-row">
+          <div class="cd-item"><b id="cdDays">00</b><small>DAYS</small></div>
+          <i>:</i>
+          <div class="cd-item"><b id="cdHours">00</b><small>HRS</small></div>
+          <i>:</i>
+          <div class="cd-item"><b id="cdMins">00</b><small>MIN</small></div>
+          <i>:</i>
+          <div class="cd-item"><b id="cdSecs">00</b><small>SEC</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="poster-frame tilt reveal">
+        <img src="assets/img/poster.jpg" alt="任海洋 2026 跨年演唱会「向海而生 · 破浪迎新」海报">
+        <span class="poster-ribbon">2026<br><b>12.31</b></span>
+      </div>
+      <div class="float-chip chip-a reveal">向海而生 · 破浪迎新</div>
+      <div class="float-chip chip-b reveal">历经风浪 · 终见星光</div>
+      <span class="hero-star s1" aria-hidden="true">✦</span>
+      <span class="hero-star s2" aria-hidden="true">✦</span>
+      <span class="hero-star s3" aria-hidden="true">✧</span>
+    </div>
+  </div>
+
+  <a class="scroll-hint" href="#concert" aria-label="向下滚动">
+    <span class="scroll-line"></span>SCROLL
+  </a>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>星澜纪</span><i>✦</i>
+    <span>任海洋 2026 跨年演唱会</span><i>✦</i>
+    <span>蓝海之夜</span><i>✦</i>
+    <span>2026.12.31 19:30</span><i>✦</i>
+    <span>北京 · 国家体育场（鸟巢）</span><i>✦</i>
+    <span>星光澜海 为你应援</span><i>✦</i>
+    <span>合肥站 · 向海而生 破浪迎新</span><i>✦</i>
+    <span>星澜纪</span><i>✦</i>
+    <span>任海洋 2026 跨年演唱会</span><i>✦</i>
+    <span>蓝海之夜</span><i>✦</i>
+    <span>2026.12.31 19:30</span><i>✦</i>
+    <span>北京 · 国家体育场（鸟巢）</span><i>✦</i>
+    <span>星光澜海 为你应援</span><i>✦</i>
+    <span>合肥站 · 向海而生 破浪迎新</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ===== 01 CONCERT ===== -->
+<section class="section" id="concert">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <div class="sec-titles">
+        <p class="sec-kicker">THE CONCERT · ADMIT ONE</p>
+        <h2 class="sec-title">蓝海之夜</h2>
+      </div>
+      <p class="sec-desc">2026 年的最后一夜，把掌声和星光都留给任海洋。凭票入场，凭爱入席。</p>
+    </header>
+
+    <div class="ticket-layout">
+      <div class="ticket-visual reveal">
+        <div class="tilt-card tilt">
+          <img src="assets/img/ticket.jpg" alt="任海洋 2026 巡回演唱会 蓝海之夜 门票">
+          <span class="scan-line" id="scanLine" aria-hidden="true"></span>
+          <span class="stamp" id="stamp" aria-hidden="true">ADMITTED<small>已检票</small></span>
+        </div>
+        <p class="visual-cap">CONCERT TICKET · NO.20261231</p>
+      </div>
+
+      <div class="ticket-info reveal">
+        <div class="glass info-card">
+          <div class="ticket-head">
+            <span class="t-label">ADMIT ONE</span>
+            <span class="t-no">NO.20261231</span>
+          </div>
+          <h3>任海洋 · 蓝海之夜</h3>
+          <p class="t-en">BLUE OCEAN · LIVE CONCERT 2026</p>
+
+          <dl class="specs">
+            <div><dt>时间 <small>TIME</small></dt><dd>2026.12.31 19:30</dd></div>
+            <div><dt>场馆 <small>VENUE</small></dt><dd>北京 · 国家体育场（鸟巢）</dd></div>
+            <div><dt>座位 <small>SEAT</small></dt><dd>A区 12排 08号</dd></div>
+            <div><dt>票号 <small>NO.</small></dt><dd>NO.20261231</dd></div>
+            <div><dt>票价 <small>PRICE</small></dt><dd class="price">¥ 1280</dd></div>
+          </dl>
+
+          <div class="barcode" aria-hidden="true"></div>
+
+          <button class="btn btn-primary btn-block" id="checkTicketBtn">检票入场</button>
+          <p class="fineprint">* 一人一票，入场可领取星澜纪应援手幅「携星光踏浪而来」</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 SET ===== -->
+<section class="section section-alt" id="set">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <div class="sec-titles">
+        <p class="sec-kicker">XINGLANJI · MEMORIAL SET</p>
+        <h2 class="sec-title">星光澜海纪念套装</h2>
+      </div>
+      <p class="sec-desc">深海蓝 × 银白海浪，把星光与澜海随身携带。</p>
+    </header>
+
+    <div class="set-layout">
+      <div class="set-visual reveal">
+        <span class="price-tag">¥29.9<small>限量发售</small></span>
+        <img class="zoomable" src="assets/img/set.jpg" data-caption="星澜纪 · 星光澜海纪念套装 · 限量发售" alt="星澜纪 星光澜海纪念套装 包含小卡、徽章、贴纸、手幅、挂件、收藏卡">
+      </div>
+
+      <div class="set-copy reveal">
+        <h3 class="big-h">星澜纪<br><span>星光澜海纪念套装</span></h3>
+        <p class="lead">把一整片海，折进一个小小的礼盒。每一件都带着「任海洋」的名字，也带着你奔赴现场的那份心意。</p>
+
+        <ul class="chips" id="setChips">
+          <li><button class="chip" data-note="12.31 跨年限定小卡 · 双面印刷">小卡</button></li>
+          <li><button class="chip" data-note="星澜纪海浪徽章 · 直径 58mm">徽章</button></li>
+          <li><button class="chip" data-note="星光澜海贴纸组 · 一套 4 张">贴纸</button></li>
+          <li><button class="chip" data-note="「携星光踏浪而来」现场应援手幅">手幅</button></li>
+          <li><button class="chip" data-note="星澜纪星月挂件 · 随身相伴">挂件</button></li>
+          <li><button class="chip" data-note="任海洋 · 星澜纪收藏卡 · 独立编号">收藏卡</button></li>
+        </ul>
+        <p class="chip-note" id="chipNote">点一下部件，看看里面都有什么</p>
+
+        <div class="set-actions">
+          <button class="btn btn-primary" id="addSetBtn">加入应援车 <span class="arrow">→</span></button>
+          <a class="btn btn-ghost" href="#film">看宣传片 ↓</a>
+        </div>
+
+        <ul class="highlights">
+          <li>粉丝纪念套装</li>
+          <li>日常收藏</li>
+          <li>线下打卡</li>
+          <li>随身相伴</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 FILM ===== -->
+<section class="section" id="film">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <div class="sec-titles">
+        <p class="sec-kicker">THE FILM · 应援宣传片</p>
+        <h2 class="sec-title">演澜会穿搭别乱搭</h2>
+      </div>
+      <p class="sec-desc">两部竖屏短片，把「蓝海之夜」穿在身上。</p>
+    </header>
+
+    <div class="film-grid">
+      <article class="film-card reveal">
+        <div class="phone-frame">
+          <video id="videoOutfit" src="assets/video/outfit.mp4" poster="assets/video/outfit-poster.jpg" muted loop playsinline autoplay></video>
+          <button class="play-btn" data-video="videoOutfit" aria-label="播放或暂停">❚❚</button>
+        </div>
+        <div class="film-cap">
+          <span class="film-no">FILM 01</span>
+          <h3>演澜会穿搭别乱搭</h3>
+          <p>应援 T 恤 × 蓝调连衣裙 —— 跨越概率，奔向了你。</p>
+        </div>
+      </article>
+
+      <article class="film-card reveal">
+        <div class="phone-frame">
+          <video id="videoSet" src="assets/video/set.mp4" poster="assets/video/set-poster.jpg" muted loop playsinline autoplay></video>
+          <button class="play-btn" data-video="videoSet" aria-label="播放或暂停">❚❚</button>
+        </div>
+        <div class="film-cap">
+          <span class="film-no">FILM 02</span>
+          <h3>星光澜海纪念套装</h3>
+          <p>连帽卫衣 × 星光外套 —— 偏偏是你，奔赴蓝海。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 COLLAB ===== -->
+<section class="section section-alt" id="collab">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <div class="sec-titles">
+        <p class="sec-kicker">BLUE COLLAB · 蓝色海洋限定</p>
+        <h2 class="sec-title">联名企划</h2>
+      </div>
+      <p class="sec-desc">这一杯、这一袋，都是海的颜色。</p>
+    </header>
+
+    <div class="collab-grid">
+      <article class="collab-card reveal">
+        <div class="collab-img">
+          <img class="zoomable" src="assets/img/luckin.jpg" data-caption="任海洋 × 瑞幸咖啡 · 蓝色海洋限定" alt="任海洋 × 瑞幸咖啡 蓝色海洋限定纸袋">
+          <span class="collab-badge">限定联名</span>
+        </div>
+        <div class="collab-copy">
+          <h3>任海洋 <em>×</em> 瑞幸咖啡</h3>
+          <p>蓝色海洋限定 · 把一整片海装进纸袋里</p>
+        </div>
+      </article>
+
+      <article class="collab-card reveal">
+        <div class="collab-img">
+          <img class="zoomable" src="assets/img/xicha.jpg" data-caption="任海洋 × 喜茶 · 蓝色海洋限定" alt="任海洋 × 喜茶 蓝色海洋限定饮品">
+          <span class="collab-badge">海盐芝士 · 海盐蓝椰 · 蓝柑气泡</span>
+        </div>
+        <div class="collab-copy">
+          <h3>任海洋 <em>×</em> 喜茶</h3>
+          <p>与海相遇，喜见更好的你</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="collab-quote reveal">「从海洋出发，把蓝色的美好带给你。」<span>—— BLUE OCEAN LIMITED</span></p>
+  </div>
+</section>
+
+<!-- ===== 05 MERCH ===== -->
+<section class="section" id="merch">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <div class="sec-titles">
+        <p class="sec-kicker">MERCHANDISE · 爱豆周边系列</p>
+        <h2 class="sec-title">周边收藏</h2>
+      </div>
+      <p class="sec-desc">从 07 号收藏卡到应援棒，每一件都想带回家。</p>
+    </header>
+
+    <div class="merch-grid">
+      <figure class="merch-card span-7 reveal">
+        <img class="zoomable" src="assets/img/merchset.jpg" data-caption="REN HAIYANG · 爱豆周边系列" alt="任海洋 爱豆周边系列：明星小卡、亚克力钥匙扣、徽章、马克杯、镭射票、应援棒、迷你手幅">
+        <figcaption>
+          <h3>OCEAN · 爱豆周边系列</h3>
+          <p>明星小卡 / 亚克力钥匙扣 / 徽章 / 马克杯 / 镭射票 / 应援棒 / 迷你手幅</p>
+        </figcaption>
+      </figure>
+
+      <figure class="merch-card span-5 reveal">
+        <img class="zoomable" src="assets/img/merch07.jpg" data-caption="任海洋 07 号 · 应援周边" alt="任海洋 07 号应援周边：小卡、徽章、钥匙扣、立牌、贴纸">
+        <figcaption>
+          <h3>ALWAYS OCEAN · 07 号应援</h3>
+          <p>鲸鱼徽章 / 小卡 / 星形钥匙扣 / 亚克力立牌 / 胶带</p>
+        </figcaption>
+      </figure>
+
+      <figure class="merch-card span-12 wide reveal">
+        <img class="zoomable" src="assets/img/outfit.jpg" data-caption="演澜会穿搭 · 应援同款 T 恤" alt="任海洋 应援 T 恤 与宽松休闲裤">
+        <figcaption>
+          <h3>演澜会穿搭 · 应援同款</h3>
+          <p>棉质短袖 / 宽松休闲裤 · S / M / L / XL · 蓝色海洋限定</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 CHEER FIELD ===== -->
+<section class="section cheer" id="cheer">
+  <div class="cheer-lights" id="cheerLights" aria-hidden="true"></div>
+  <div class="container cheer-inner">
+    <div class="cheer-copy reveal">
+      <span class="sec-num">06</span>
+      <p class="sec-kicker">THE CHEERING FIELD · 鸟巢应援场</p>
+      <h2 class="cheer-title">任海洋先生<br><span>鸟巢应援场</span></h2>
+      <p class="cheer-slogan">以星为炬，以澜为序</p>
+      <p class="cheer-date">2026 年 12 月 31 号</p>
+      <p class="cheer-line">星光澜海　为你应援</p>
+      <div class="cheer-actions">
+        <button class="btn btn-primary" id="lightBtn">点亮应援灯</button>
+        <span class="tag-pill">星澜纪 | 粉丝纪念应援计划</span>
+      </div>
+    </div>
+
+    <div class="cheer-poster reveal">
+      <div class="tilt-card tilt">
+        <img class="zoomable" src="assets/img/niaochao.jpg" data-caption="任海洋先生 · 鸟巢应援场" alt="任海洋先生 鸟巢应援场 海报">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 SEAT ===== -->
+<section class="section section-alt" id="seat">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">07</span>
+      <div class="sec-titles">
+        <p class="sec-kicker">CITY TOUR · 合肥站</p>
+        <h2 class="sec-title">向海而生 · 破浪迎新</h2>
+      </div>
+      <p class="sec-desc">2026.12.31 20:30，合肥体育中心体育场。挑一个离星星最近的位置。</p>
+    </header>
+
+    <div class="seat-layout">
+      <div class="seat-img reveal">
+        <img class="zoomable" src="assets/img/seating.jpg" data-caption="任海洋 2026 跨年演唱会 · 合肥站 座位图" alt="任海洋 2026 跨年演唱会 合肥站 座位图">
+      </div>
+
+      <div class="seat-info reveal">
+        <div class="glass info-card">
+          <p class="seat-kicker">REN HAIYANG 2026 NEW YEAR CONCERT · HEFEI</p>
+          <h3>任海洋 2026 跨年演唱会</h3>
+          <p class="seat-theme">向海而生 · 破浪迎新</p>
+          <div class="seat-when">
+            <span>2026 / 12 / 31</span>
+            <span>20:30</span>
+          </div>
+          <p class="seat-where">合肥体育中心体育场</p>
+
+          <div class="price-row" id="priceRow">
+            <button class="price" data-zone="内场 A 区 · 离舞台最近的那束光">¥1380</button>
+            <button class="price" data-zone="内场 B 区 · 视线刚刚好">¥1080</button>
+            <button class="price" data-zone="看台一层 · 性价比之选">¥880</button>
+            <button class="price" data-zone="看台二层 · 蓝海的一部分">¥580</button>
+            <button class="price" data-zone="看台二层 · 跟唱区">¥480</button>
+            <button class="price" data-zone="看台三层 · 远处的星光">¥380</button>
+          </div>
+          <p class="zone-note" id="zoneNote">点一下票价，查看对应区域</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="f-brand">
+      <span class="f-cn">星澜纪</span>
+      <span class="f-en">XINGLANJI</span>
+    </div>
+    <p class="f-slogan">以星为炬，以澜为序</p>
+    <nav class="f-links" aria-label="页脚导航">
+      <a href="#concert">演唱会</a>
+      <a href="#set">纪念套装</a>
+      <a href="#film">宣传片</a>
+      <a href="#collab">联名</a>
+      <a href="#merch">周边</a>
+      <a href="#cheer">应援场</a>
+      <a href="#seat">座位</a>
+    </nav>
+    <p class="f-copy">© 2026 星澜纪 · 粉丝纪念应援计划 · 后援会成员：1 人</p>
+  </div>
+</footer>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <figure class="lb-figure">
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
